@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>StudentsBase</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header>
+    <div class="header-content">
+        <a href="/students" class="site-title">StudentsBase</a>
+        <nav>
+            <a href="/students">Students</a>
+            <a href="/addstudent">Add student</a>
+        </nav>
+    </div>
+</header>
+
+<div class="container">
+    <h2>Add student</h2>
+    <form method="post" action="/addstudent">
+        <label>Name:<br> <input type="text" name="name" required></label><br><br>
+        <label>Surname:<br> <input type="text" name="surname" required></label><br><br>
+        <label>Exam:<br> <input type="number" name="exam" min="0" max="100" required></label><br><br>
+        <button type="submit">Add</button>
+    </form>
+</div>
+</body>
+</html>

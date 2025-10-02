@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>StudentsBase</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header>
+    <div class="header-content">
+        <a href="/students" class="site-title">StudentsBase</a>
+        <nav>
+            <a href="/students">Students</a>
+            <a href="/addstudent">Add student</a>
+        </nav>
+    </div>
+</header>
+
+<div class="container">
+    <h2>Students</h2>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Surname</th>
+            <th>Exam</th>
+            <th>Mark</th>
+        </tr>
+        <tr th:each="student : ${students}"
+            th:classappend="${student.mark} == 'F' ? 'bad' : ''">
+            <td th:text="${student.id}"></td>
+            <td th:text="${student.name}"></td>
+            <td th:text="${student.surname}"></td>
+            <td th:text="${student.exam}"></td>
+            <td th:text="${student.mark}"></td>
+        </tr>
+    </table>
+</div>
+</body>
+</html>
